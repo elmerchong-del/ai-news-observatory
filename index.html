@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="個人化全球人工智慧新聞、研究與實際應用情報儀表板。"
+    />
+    <title>Signal/AI — 全球 AI 情報站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Signal AI 首頁">
+          <span class="brand-mark">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="brand-type">SIGNAL<span>/AI</span></span>
+        </a>
+
+        <nav class="primary-nav" aria-label="主要導覽">
+          <p class="nav-label">情報中心</p>
+          <a class="nav-item active" href="#" data-section="all">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+            </span>
+            全球動態
+            <span class="nav-count">24</span>
+          </a>
+          <a class="nav-item" href="#" data-section="hong-kong">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.2 8l5.5.5-4.2 3.6 1.3 5.4-4.8-2.8-4.8 2.8 1.3-5.4-4.2-3.6L9.8 8 12 2.8Zm0 4.7-.8 2-2.1.2 1.6 1.4-.5 2.1 1.8-1.1 1.8 1.1-.5-2.1 1.6-1.4-2.1-.2-.8-2Z"/></svg>
+            </span>
+            香港熱門新聞
+            <span class="nav-dot hk-dot"></span>
+          </a>
+          <a class="nav-item" href="#" data-section="applications">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 2.3L6 8.7v6.6l6 3.4 6-3.4V8.7l-6-3.4Zm-1 3.2h2v7h-2v-7Z"/></svg>
+            </span>
+            AI 應用
+            <span class="nav-dot coral"></span>
+          </a>
+          <a class="nav-item" href="#" data-section="research">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v2h-1v4.6l4.8 7.2A2.7 2.7 0 0 1 16.6 21H7.4a2.7 2.7 0 0 1-2.2-4.2L10 9.6V5H9V3Zm3 8-4.7 7c-.3.4 0 1 .5 1h8.4c.5 0 .8-.6.5-1L12 11Z"/></svg>
+            </span>
+            研究前沿
+          </a>
+          <a class="nav-item" href="#" data-section="business">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4V5Zm2 2v11h12V7H6Zm2 8 2.7-3 2.1 2 3.2-4 1.5 1.2-4.6 5.7-2.1-2L9.5 16.4 8 15Z"/></svg>
+            </span>
+            產業商業
+          </a>
+          <a class="nav-item" href="#" data-section="policy">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v2h16V7l-8-4ZM6 11v6H4v2h16v-2h-2v-6h-2v6h-3v-6h-2v6H8v-6H6Z"/></svg>
+            </span>
+            政策治理
+          </a>
+          <a class="nav-item" href="#github-hot" id="github-nav">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.4 9.4 0 0 0-3 18.3c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1 1.6 1 .9 1.6 2.4 1.1 2.9.9.1-.7.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-4.7 0-1 .4-1.9 1-2.5-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.5 1 2.5 0 3.6-2.4 4.4-4.6 4.7.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.4 9.4 0 0 0 12 2.8Z"/></svg>
+            </span>
+            GitHub 熱門
+            <span class="nav-dot github-dot"></span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">個人空間</p>
+          <a class="nav-item" href="#" id="saved-nav">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Zm2 2v12.3l4-2.7 4 2.7V5H8Z"/></svg>
+            </span>
+            已收藏
+            <span class="nav-count" id="saved-count">0</span>
+          </a>
+          <a class="nav-item" href="#">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v8h-2V4Zm1 16a8 8 0 0 1-5.7-13.6L7.7 7.8a6 6 0 1 0 8.6 0l1.4-1.4A8 8 0 0 1 12 20Z"/></svg>
+            </span>
+            閱讀紀錄
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="system-status">
+            <span class="status-light"></span>
+            <div>
+              <strong>資訊流已連線</strong>
+              <small>已同步 43 個來源</small>
+            </div>
+          </div>
+          <button class="icon-button" aria-label="設定">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 13.2-1.7 1 .1 2-2.3 1.3-1.6-1.1-1.8 1v1.9H10v-1.9l-1.8-1-1.6 1.1-2.3-1.3.1-2-1.7-1V10l1.7-1-.1-2 2.3-1.3 1.6 1.1 1.8-1V3.9h2.7v1.9l1.8 1 1.6-1.1L18.4 7l-.1 2 1.7 1v3.2ZM11.4 9a3 3 0 1 0 1.2 5.9A3 3 0 0 0 11.4 9Z"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow"><span>●</span> 個人 AI 情報終端</p>
+            <h1>掌握全球 <em>AI.</em></h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 4 11.6l4.5 4.5 1.4-1.4-4.5-4.5A6.5 6.5 0 0 0 10.5 4Zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z"/></svg>
+              <input id="search-input" type="search" placeholder="搜尋情報訊號..." autocomplete="off" />
+              <kbd>⌘ K</kbd>
+            </label>
+            <button class="profile" aria-label="開啟個人資料">EL</button>
+          </div>
+        </header>
+
+        <section class="content-grid">
+          <div class="feed-column">
+            <section class="lead-story reveal">
+              <div class="lead-content">
+                <div class="story-meta">
+                  <span class="breaking"><i></i> 即時焦點</span>
+                  <span>閱讀時間 4 分鐘</span>
+                </div>
+                <h2>AI 正從回答問題，走向<span>自主採取行動。</span></h2>
+                <p>
+                  AI 代理時代正在加速到來。全球主要實驗室競相打造能夠推理、瀏覽、編寫程式，
+                  並在開放網路上完成複雜任務的系統。
+                </p>
+                <div class="lead-footer">
+                  <div class="source-lockup">
+                    <span class="source-avatar">R</span>
+                    <span><strong>路透社</strong><small>12 分鐘前 · 舊金山</small></span>
+                  </div>
+                  <button class="read-button">閱讀摘要 <span>↗</span></button>
+                </div>
+              </div>
+
+              <div class="lead-visual" aria-hidden="true">
+                <div class="orb-wrap">
+                  <div class="orbit orbit-a"><i></i></div>
+                  <div class="orbit orbit-b"><i></i></div>
+                  <div class="orbit orbit-c"></div>
+                  <div class="orb">
+                    <span class="orb-glare"></span>
+                    <span class="orb-core"></span>
+                  </div>
+                  <span class="coordinate coord-a">37.7749° N</span>
+                  <span class="coordinate coord-b">122.4194° W</span>
+                </div>
+                <div class="visual-grid"></div>
+                <span class="visual-index">001 / AI 代理系統</span>
+              </div>
+            </section>
+
+            <section class="signal-strip reveal">
+              <div class="signal-stat">
+                <span class="stat-value">2,481</span>
+                <span class="stat-label">今日掃描新聞</span>
+              </div>
+              <div class="signal-stat">
+                <span class="stat-value lime">+18.4%</span>
+                <span class="stat-label">AI 活躍度較昨日</span>
+              </div>
+              <div class="signal-stat">
+                <span class="stat-value">63</span>
+                <span class="stat-label">新聞涵蓋國家</span>
+              </div>
+              <div class="signal-wave" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </section>
+
+            <section class="github-section reveal" id="github-hot">
+              <div class="section-head github-section-head">
+                <div>
+                  <span class="section-index github-index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8a9.4 9.4 0 0 0-3 18.3c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 0 1.6 1 1.6 1 .9 1.6 2.4 1.1 2.9.9.1-.7.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-4.7 0-1 .4-1.9 1-2.5-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.6 1a9 9 0 0 1 4.8 0c1.8-1.3 2.6-1 2.6-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.5 1 2.5 0 3.6-2.4 4.4-4.6 4.7.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.4 9.4 0 0 0 12 2.8Z"/></svg>
+                  </span>
+                  <div>
+                    <h2>GitHub 熱門專案</h2>
+                    <p class="section-subtitle">近 45 天建立、快速竄升的新興 AI 開源專案</p>
+                  </div>
+                </div>
+                <button class="github-refresh" id="github-refresh">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 6.6A9 9 0 0 0 4 9h2.1a7 7 0 0 1 10.8-1L14 11h7V4l-2.6 2.6ZM5.6 17.4A9 9 0 0 0 20 15h-2.1a7 7 0 0 1-10.8 1L10 13H3v7l2.6-2.6Z"/></svg>
+                  <span>重新整理</span>
+                </button>
+              </div>
+              <div class="github-meta">
+                <span><i></i> 即時公開資料</span>
+                <span id="github-updated">正在連線 GitHub...</span>
+              </div>
+              <div class="github-grid" id="github-grid" aria-live="polite">
+                <div class="repo-skeleton"></div>
+                <div class="repo-skeleton"></div>
+                <div class="repo-skeleton"></div>
+              </div>
+            </section>
+
+            <section class="feed-section reveal">
+              <div class="section-head">
+                <div>
+                  <span class="section-index">02</span>
+                  <h2 id="feed-heading">最新情報</h2>
+                </div>
+                <div class="view-controls">
+                  <button class="view-button active" data-view="grid" aria-label="格狀檢視">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+                  </button>
+                  <button class="view-button" data-view="list" aria-label="列表檢視">
+                    <svg viewBox="0 0 24 24"><path d="M4 5h16v2H4V5Zm0 6h16v2H4v-2Zm0 6h16v2H4v-2Z"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="filter-row" id="filter-row">
+                <button class="filter active" data-filter="all">全部情報 <span>24</span></button>
+                <button class="filter" data-filter="hong-kong">香港熱門 <span>04</span></button>
+                <button class="filter" data-filter="applications">AI 應用 <span>08</span></button>
+                <button class="filter" data-filter="research">研究前沿 <span>06</span></button>
+                <button class="filter" data-filter="business">產業商業 <span>05</span></button>
+                <button class="filter" data-filter="policy">政策治理 <span>05</span></button>
+              </div>
+
+              <div class="news-grid" id="news-grid" aria-live="polite"></div>
+              <p class="empty-state" id="empty-state">沒有符合搜尋條件的情報。</p>
+
+              <button class="load-more" id="load-more">
+                <span>載入更多情報</span>
+                <span class="load-line"></span>
+                <span>↓</span>
+              </button>
+            </section>
+          </div>
+
+          <aside class="right-rail">
+            <section class="rail-panel pulse-panel reveal">
+              <div class="rail-head">
+                <span>全球脈動</span>
+                <span class="live-label"><i></i> 即時</span>
+              </div>
+              <div class="globe-map" aria-hidden="true">
+                <svg viewBox="0 0 320 165" role="img">
+                  <path d="M24 61 37 45l19-8 8-16 24 3 9 13 19 5 4 16-13 6-11 22-18-4-9-12-17 1-8 14-11-7-9-17Zm82 38 18 8 12 17-2 25-10 13-8-28-12-15 2-20Zm57-60 14-12 25 2 8 10 21 2 12 8 22 4 30 19-4 15-22 1-11-11-17 6-14 20-15 1-8 19-11-8 4-25-17-9-17-23-14-7 15-12Zm68 76 17 1 8 10 18 1 14 12-8 16-24-3-15-10-10-27Z"/>
+                </svg>
+                <i class="map-ping ping-1"></i>
+                <i class="map-ping ping-2"></i>
+                <i class="map-ping ping-3"></i>
+                <i class="map-ping ping-4"></i>
+                <i class="map-ping ping-5"></i>
+              </div>
+              <div class="region-list">
+                <div><span><i class="region-dot"></i> 北美洲</span><strong>42%</strong></div>
+                <div><span><i class="region-dot orange"></i> 歐洲</span><strong>27%</strong></div>
+                <div><span><i class="region-dot blue"></i> 亞太地區</span><strong>24%</strong></div>
+                <div><span><i class="region-dot muted"></i> 其他地區</span><strong>7%</strong></div>
+              </div>
+            </section>
+
+            <section class="rail-panel reveal">
+              <div class="rail-head">
+                <span>熱門主題</span>
+                <span>24 小時</span>
+              </div>
+              <div class="topic-list">
+                <button data-topic="代理"><span class="topic-rank">01</span><span><strong>AI 代理</strong><small>482 則新聞</small></span><b>+36%</b></button>
+                <button data-topic="醫療"><span class="topic-rank">02</span><span><strong>醫療 AI</strong><small>311 則新聞</small></span><b>+22%</b></button>
+                <button data-topic="開源"><span class="topic-rank">03</span><span><strong>開源模型</strong><small>274 則新聞</small></span><b>+18%</b></button>
+                <button data-topic="機器人"><span class="topic-rank">04</span><span><strong>機器人</strong><small>198 則新聞</small></span><b>+14%</b></button>
+              </div>
+            </section>
+
+            <section class="rail-panel sources-panel reveal">
+              <div class="rail-head">
+                <span>來源狀態</span>
+                <button class="text-button">管理</button>
+              </div>
+              <div class="source-stack">
+                <span>R</span><span>V</span><span>MIT</span><span>N</span><span>GH</span><span>+</span>
+              </div>
+              <p><strong>43 個可信來源</strong>正持續更新你的情報流，包含 GitHub 即時資料。</p>
+              <button class="sync-button" id="sync-button">
+                <svg viewBox="0 0 24 24"><path d="M18.4 6.6A9 9 0 0 0 4 9h2.1a7 7 0 0 1 10.8-1L14 11h7V4l-2.6 2.6ZM5.6 17.4A9 9 0 0 0 20 15h-2.1a7 7 0 0 1-10.8 1L10 13H3v7l2.6-2.6Z"/></svg>
+                <span>同步資訊流</span>
+              </button>
+            </section>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="行動版導覽">
+      <button class="active" data-section="all"><span>⌁</span>動態</button>
+      <button id="mobile-github"><span>⌘</span>GitHub</button>
+      <button id="mobile-search"><span>⌕</span>搜尋</button>
+      <button id="mobile-saved"><span>▱</span>收藏</button>
+    </nav>
+
+    <div class="toast" id="toast" role="status">資訊流已同步</div>
+    <script src="app.js"></script>
+  </body>
+</html>
