@@ -193,6 +193,12 @@ const githubGrid = document.querySelector("#github-grid");
 const githubUpdated = document.querySelector("#github-updated");
 const githubRefresh = document.querySelector("#github-refresh");
 const feedHeading = document.querySelector("#feed-heading");
+const refreshAllButton = document.querySelector("#refresh-all");
+const refreshState = document.querySelector("#refresh-state");
+const refreshTime = document.querySelector("#refresh-time");
+const refreshButtonDetail = document.querySelector("#refresh-button-detail");
+const sourceHealthCopy = document.querySelector("#source-health-copy");
+const syncButton = document.querySelector("#sync-button");
 
 let activeFilter = "all";
 let searchTerm = "";
@@ -341,6 +347,7 @@ async function loadGitHubHot() {
   githubRefresh.classList.add("loading");
   githubRefresh.disabled = true;
   githubUpdated.textContent = "正在掃描開源專案...";
+  let usedFallback = false;
 
   const createdAfter = new Date();
   createdAfter.setDate(createdAfter.getDate() - 45);
@@ -360,11 +367,89 @@ async function loadGitHubHot() {
     if (!Array.isArray(data.items) || data.items.length < 3) throw new Error("Not enough repository results");
     renderGitHubRepos(data.items);
   } catch {
+    usedFallback = true;
     renderGitHubRepos(fallbackRepos, true);
   } finally {
     githubRefresh.classList.remove("loading");
     githubRefresh.disabled = false;
   }
+
+  return { ok: !usedFallback, source: "GitHub" };
+}
+
+function formatUpdateTime(date = new Date()) {
+  return new Intl.DateTimeFormat("zh-Hant", {
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).format(date);
+}
+
+async function checkNewsSources(onProgress) {
+  const sources = [...new Map(stories.map((story) => [story.url, story.source])).entries()];
+  let completed = 0;
+
+  const results = await Promise.allSettled(sources.map(async ([url, source]) => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 7000);
+    try {
+      await fetch(url, {
+        method: "GET",
+        mode: "no-cors",
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      return { ok: true, source };
+    } finally {
+      clearTimeout(timeout);
+      completed += 1;
+      onProgress?.(completed, sources.length);
+    }
+  }));
+
+  const online = results.filter((result) => result.status === "fulfilled").length;
+  return { online, total: sources.length };
+}
+
+async function refreshAllSources() {
+  if (refreshAllButton.disabled) return;
+
+  refreshAllButton.disabled = true;
+  refreshAllButton.classList.add("loading");
+  syncButton.disabled = true;
+  syncButton.classList.add("syncing");
+  refreshState.textContent = "正在更新所有來源...";
+  refreshButtonDetail.textContent = "準備同步資料";
+  syncButton.querySelector("span").textContent = "同步中...";
+
+  const githubTask = loadGitHubHot();
+  const newsTask = checkNewsSources((completed, total) => {
+    refreshButtonDetail.textContent = `已檢查 ${completed} / ${total} 個新聞來源`;
+  });
+
+  const [githubResult, newsResult] = await Promise.all([githubTask, newsTask]);
+  renderStories();
+
+  const successfulSources = newsResult.online + (githubResult.ok ? 1 : 0);
+  const totalSources = newsResult.total + 1;
+  const updatedAt = formatUpdateTime();
+  const fullyUpdated = successfulSources === totalSources;
+
+  refreshState.textContent = fullyUpdated
+    ? `全部 ${totalSources} 個來源更新完成`
+    : `${successfulSources} / ${totalSources} 個來源更新完成`;
+  refreshTime.textContent = `最後更新：${updatedAt}`;
+  refreshButtonDetail.textContent = fullyUpdated ? "所有來源已是最新狀態" : "部分來源使用快取資料";
+  sourceHealthCopy.innerHTML = `<strong>${successfulSources} 個來源已回應</strong>，最後同步於 ${updatedAt}。`;
+
+  refreshAllButton.disabled = false;
+  refreshAllButton.classList.remove("loading");
+  syncButton.disabled = false;
+  syncButton.classList.remove("syncing");
+  syncButton.querySelector("span").textContent = "同步資訊流";
+  showToast(fullyUpdated ? "所有資料來源已更新" : "更新完成，部分來源使用快取");
 }
 
 function bookmarkIcon() {
@@ -563,21 +648,14 @@ loadMoreButton.addEventListener("click", () => {
   showToast("已載入更多情報");
 });
 
-document.querySelector("#sync-button").addEventListener("click", (event) => {
-  const button = event.currentTarget;
-  button.classList.add("syncing");
-  button.querySelector("span").textContent = "同步中...";
-  setTimeout(() => {
-    button.classList.remove("syncing");
-    button.querySelector("span").textContent = "同步資訊流";
-    showToast("已同步 43 個資訊來源");
-  }, 1100);
-});
+syncButton.addEventListener("click", refreshAllSources);
 
 githubRefresh.addEventListener("click", () => {
   loadGitHubHot();
   showToast("正在更新 GitHub 熱門專案");
 });
+
+refreshAllButton.addEventListener("click", refreshAllSources);
 
 renderStories();
 loadGitHubHot();

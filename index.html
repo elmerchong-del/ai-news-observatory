@@ -180,6 +180,29 @@
               </div>
             </section>
 
+            <section class="refresh-center reveal" aria-labelledby="refresh-title">
+              <div class="refresh-copy">
+                <span class="refresh-kicker"><i></i> 資料同步中心</span>
+                <h2 id="refresh-title">更新所有資料來源</h2>
+                <p>重新抓取 GitHub 熱門專案、檢查新聞來源連線，並同步目前的情報畫面。</p>
+                <div class="refresh-status" aria-live="polite">
+                  <span id="refresh-state">所有系統已就緒</span>
+                  <span class="refresh-divider"></span>
+                  <span id="refresh-time">尚未手動更新</span>
+                </div>
+              </div>
+              <button class="refresh-all-button" id="refresh-all">
+                <span class="refresh-button-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.4 6.6A9 9 0 0 0 4 9h2.1a7 7 0 0 1 10.8-1L14 11h7V4l-2.6 2.6ZM5.6 17.4A9 9 0 0 0 20 15h-2.1a7 7 0 0 1-10.8 1L10 13H3v7l2.6-2.6Z"/></svg>
+                </span>
+                <span class="refresh-button-copy">
+                  <strong>立即全部更新</strong>
+                  <small id="refresh-button-detail">GitHub + 14 個新聞來源</small>
+                </span>
+                <span class="refresh-button-arrow">↗</span>
+              </button>
+            </section>
+
             <section class="github-section reveal" id="github-hot">
               <div class="section-head github-section-head">
                 <div>
@@ -288,7 +311,7 @@
               <div class="source-stack">
                 <span>R</span><span>V</span><span>MIT</span><span>N</span><span>GH</span><span>+</span>
               </div>
-              <p><strong>43 個可信來源</strong>正持續更新你的情報流，包含 GitHub 即時資料。</p>
+              <p id="source-health-copy"><strong>43 個可信來源</strong>正持續更新你的情報流，包含 GitHub 即時資料。</p>
               <button class="sync-button" id="sync-button">
                 <svg viewBox="0 0 24 24"><path d="M18.4 6.6A9 9 0 0 0 4 9h2.1a7 7 0 0 1 10.8-1L14 11h7V4l-2.6 2.6ZM5.6 17.4A9 9 0 0 0 20 15h-2.1a7 7 0 0 1-10.8 1L10 13H3v7l2.6-2.6Z"/></svg>
                 <span>同步資訊流</span>
