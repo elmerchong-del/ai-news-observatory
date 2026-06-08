@@ -387,6 +387,46 @@ function formatUpdateTime(date = new Date()) {
   }).format(date);
 }
 
+function formatNewsTime(value) {
+  if (!value) return "剛剛更新";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "剛剛更新";
+  return new Intl.DateTimeFormat("zh-Hant", {
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Asia/Hong_Kong",
+  }).format(date);
+}
+
+function replaceHongKongStories(items) {
+  const freshStories = items.map((item) => ({
+    ...item,
+    time: formatNewsTime(item.publishedAt),
+  }));
+  const otherStories = stories.filter((story) => story.category !== "hong-kong");
+  stories.splice(0, stories.length, ...freshStories, ...otherStories);
+}
+
+async function loadHongKongNews() {
+  try {
+    const response = await fetch(`/api/hong-kong-news?limit=4&t=${Date.now()}`, {
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error(`Hong Kong news API returned ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data.items) || !data.items.length) {
+      throw new Error("Hong Kong news API returned no items");
+    }
+    replaceHongKongStories(data.items);
+    renderStories();
+    return { ok: true, source: "香港電台 RSS", count: data.items.length };
+  } catch {
+    return { ok: false, source: "香港電台 RSS", count: 0 };
+  }
+}
+
 async function checkNewsSources(onProgress) {
   const sources = [...new Map(stories.map((story) => [story.url, story.source])).entries()];
   let completed = 0;
@@ -425,15 +465,22 @@ async function refreshAllSources() {
   syncButton.querySelector("span").textContent = "同步中...";
 
   const githubTask = loadGitHubHot();
+  const hongKongTask = loadHongKongNews();
   const newsTask = checkNewsSources((completed, total) => {
     refreshButtonDetail.textContent = `已檢查 ${completed} / ${total} 個新聞來源`;
   });
 
-  const [githubResult, newsResult] = await Promise.all([githubTask, newsTask]);
+  const [githubResult, hongKongResult, newsResult] = await Promise.all([
+    githubTask,
+    hongKongTask,
+    newsTask,
+  ]);
   renderStories();
 
-  const successfulSources = newsResult.online + (githubResult.ok ? 1 : 0);
-  const totalSources = newsResult.total + 1;
+  const successfulSources = newsResult.online
+    + (githubResult.ok ? 1 : 0)
+    + (hongKongResult.ok ? 1 : 0);
+  const totalSources = newsResult.total + 2;
   const updatedAt = formatUpdateTime();
   const fullyUpdated = successfulSources === totalSources;
 
@@ -441,7 +488,11 @@ async function refreshAllSources() {
     ? `全部 ${totalSources} 個來源更新完成`
     : `${successfulSources} / ${totalSources} 個來源更新完成`;
   refreshTime.textContent = `最後更新：${updatedAt}`;
-  refreshButtonDetail.textContent = fullyUpdated ? "所有來源已是最新狀態" : "部分來源使用快取資料";
+  refreshButtonDetail.textContent = fullyUpdated
+    ? `香港新聞已更新 ${hongKongResult.count} 則`
+    : hongKongResult.ok
+      ? `香港新聞已更新 ${hongKongResult.count} 則；其他來源部分使用快取`
+      : "香港新聞暫用快取；其他來源已完成檢查";
   sourceHealthCopy.innerHTML = `<strong>${successfulSources} 個來源已回應</strong>，最後同步於 ${updatedAt}。`;
 
   refreshAllButton.disabled = false;
@@ -659,3 +710,4 @@ refreshAllButton.addEventListener("click", refreshAllSources);
 
 renderStories();
 loadGitHubHot();
+loadHongKongNews();
